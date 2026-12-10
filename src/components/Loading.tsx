@@ -4,35 +4,21 @@ import { useLoading } from "../context/LoadingProvider";
 
 import Marquee from "react-fast-marquee";
 
-// Decorative progress ring geometry (kept as constants so we don't
-// recompute the circle math on every render).
-const RING_RADIUS = 46;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
-
-// Short, rotating status lines shown beneath the main greeting while
-// the experience initializes. Kept short & calm to match the site's
-// sophisticated, developer-portfolio tone.
+// Short, rotating status lines shown above the progress line while
+// the experience initializes.
 const MICRO_MESSAGES = [
-  "Initializing experience…",
-  "Preparing the experience…",
-  "Loading creativity…",
-  "Building the scene…",
-  "Almost there…",
+  "Initializing experience",
+  "Preparing the scene",
+  "Loading creativity",
+  "Building the world",
+  "Almost there",
 ];
 
 const GREETING_TEXT = "Hey, welcome.";
 
-// The 6 side facets of the rotating gem/core. Each gets its own
-// rotation + a slightly different gradient so the shape reads as
-// faceted glass rather than a flat circle.
-const GEM_FACETS = [
-  { angle: 0, gradient: "linear-gradient(160deg, rgba(224,214,255,0.92), rgba(106,79,214,0.55))" },
-  { angle: 60, gradient: "linear-gradient(160deg, rgba(196,176,255,0.88), rgba(90,64,190,0.5))" },
-  { angle: 120, gradient: "linear-gradient(160deg, rgba(176,132,255,0.92), rgba(74,52,168,0.55))" },
-  { angle: 180, gradient: "linear-gradient(160deg, rgba(156,116,240,0.86), rgba(60,42,150,0.55))" },
-  { angle: 240, gradient: "linear-gradient(160deg, rgba(206,188,255,0.88), rgba(96,70,200,0.5))" },
-  { angle: 300, gradient: "linear-gradient(160deg, rgba(182,144,255,0.9), rgba(80,58,180,0.5))" },
-];
+// Your photo — shown softly in the background on the left.
+// File location in the repo: public/images/profile.webp
+const PROFILE_IMAGE = "/images/profile.webp";
 
 const Loading = ({ percent }: { percent: number }) => {
   const { setIsLoading } = useLoading();
@@ -40,10 +26,8 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [photoError, setPhotoError] = useState(false);
   const bgRef = useRef<HTMLCanvasElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const tiltRafPending = useRef(false);
 
   if (percent >= 100) {
     setTimeout(() => {
@@ -68,7 +52,7 @@ const Loading = ({ percent }: { percent: number }) => {
     });
   }, [isLoaded]);
 
-  // Respect prefers-reduced-motion for the character, orbs and particles.
+  // Respect prefers-reduced-motion.
   useEffect(() => {
     const mql = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mql.matches);
@@ -186,39 +170,11 @@ const Loading = ({ percent }: { percent: number }) => {
     target.style.setProperty("--mouse-y", `${y}px`);
   }
 
-  // Mouse-reactive 3D tilt for the gem/core — throttled to one
-  // update per animation frame, and skipped entirely under
-  // prefers-reduced-motion.
-  function handleStageMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (reducedMotion) return;
-    const rect = stageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    if (!tiltRafPending.current) {
-      tiltRafPending.current = true;
-      requestAnimationFrame(() => {
-        setTilt({ rx: px * 26, ry: -py * 22 });
-        tiltRafPending.current = false;
-      });
-    }
-  }
-
-  function handleStageMouseLeave() {
-    setTilt({ rx: 0, ry: 0 });
-  }
-
   const clampedPercent = Math.min(100, Math.max(0, percent));
   const microIndex = Math.min(
     MICRO_MESSAGES.length - 1,
     Math.floor(clampedPercent / (100 / MICRO_MESSAGES.length))
   );
-  const ringOffset = RING_CIRCUMFERENCE * (1 - clampedPercent / 100);
-  // Subtle "grows as it loads" feel for the character — barely
-  // perceptible, never distracting.
-  const characterScale = 0.94 + clampedPercent / 900;
-  // The marquee slowly reveals itself as loading progresses.
-  const marqueeOpacity = 0.16 + (clampedPercent / 100) * 0.55;
 
   return (
     <>
@@ -247,126 +203,94 @@ const Loading = ({ percent }: { percent: number }) => {
         {/* Ambient glow layers for depth — purely decorative */}
         <div className="loading-glow-orb orb-a" aria-hidden="true" />
         <div className="loading-glow-orb orb-b" aria-hidden="true" />
-        <div className="loading-glow-orb orb-c" aria-hidden="true" />
 
-        <div
-          className="loading-marquee"
-          style={{ opacity: marqueeOpacity }}
-        >
-          <Marquee>
-            <span className="marquee-text"> ML Engineer</span>{" "}
+        {/* Profile photo — soft, low-contrast background on the left */}
+        {!photoError && (
+          <div
+            className={`loading-photo ${loaded ? "loading-photo-done" : ""} ${
+              clicked ? "loading-photo-exit" : ""
+            }`}
+            aria-hidden="true"
+          >
+            <div className="loading-photo-aura" />
+            <img
+              src={PROFILE_IMAGE}
+              alt=""
+              draggable={false}
+              onError={() => setPhotoError(true)}
+            />
+          </div>
+        )}
+
+        {/* Slow role marquee along the bottom */}
+        <div className="loading-marquee" aria-hidden="true">
+          <Marquee speed={30}>
+            <span className="marquee-text">ML Engineer</span>
             <span className="marquee-text">AI Engineer</span>
-            <span className="marquee-text"> ML Engineer</span>{" "}
+            <span className="marquee-text">ML Engineer</span>
             <span className="marquee-text">AI Engineer</span>
           </Marquee>
         </div>
 
         <div className={`loading-center ${clicked ? "loading-center-exit" : ""}`}>
-          {/* Rotating 3D faceted core — mouse-reactive tilt */}
-          <div
-            className={`loading-character-scale ${
-              loaded ? "loading-character-celebrate" : ""
-            }`}
-            style={{ transform: `scale(${characterScale})` }}
-          >
-            <div
-              className="character-3d-stage"
-              ref={stageRef}
-              onMouseMove={handleStageMouseMove}
-              onMouseLeave={handleStageMouseLeave}
-            >
-              <div
-                className="character-3d-tilt"
-                style={{
-                  transform: `rotateX(${tilt.ry}deg) rotateY(${tilt.rx}deg)`,
-                }}
-              >
-                <div className="character-3d-spin">
-                  <div className="gem-ring ring-outer" aria-hidden="true" />
-                  <div className="gem-ring ring-inner" aria-hidden="true" />
-                  {GEM_FACETS.map((facet, i) => (
-                    <div
-                      key={i}
-                      className="gem-facet"
-                      style={{
-                        background: facet.gradient,
-                        transform: `rotateY(${facet.angle}deg) translateZ(46px)`,
-                      }}
-                    />
-                  ))}
-                  <div className="gem-cap-top" aria-hidden="true" />
-                  <div className="gem-highlight" aria-hidden="true" />
-                  <div className="gem-core" aria-hidden="true" />
-                </div>
-              </div>
-            </div>
-            <div className="gem-shadow" aria-hidden="true" />
-          </div>
+          <div className="loading-panel">
+            <p className="loading-eyebrow">
+              <span className="loading-eyebrow-line" />
+              Abdullah · ML &amp; AI Engineer
+            </p>
 
-          {/* Greeting + rotating status line */}
-          <div
-            className={`loading-greeting-wrap ${
-              loaded ? "greeting-fade" : ""
-            }`}
-          >
             <h1 className="loading-greeting" aria-label={GREETING_TEXT}>
               {GREETING_TEXT.split("").map((ch, i) => (
                 <span
                   key={i}
                   className="loading-greeting-char"
-                  style={{ animationDelay: `${i * 35}ms` }}
+                  style={{ animationDelay: `${150 + i * 35}ms` }}
                 >
                   {ch === " " ? "\u00A0" : ch}
                 </span>
               ))}
             </h1>
             <p className="loading-subgreeting">Welcome to my world.</p>
-            <p className="loading-micro" key={microIndex} aria-live="polite">
-              {MICRO_MESSAGES[microIndex]}
-            </p>
-          </div>
 
-          {/* Progress ring + existing pill/button mechanism (unchanged transition trick) */}
-          <div className="loading-progress-wrap">
-            <svg
-              className={`progress-ring ${loaded ? "progress-ring-fade" : ""}`}
-              viewBox="0 0 100 100"
-              aria-hidden="true"
-            >
-              <circle
-                className="progress-ring-bg"
-                cx="50"
-                cy="50"
-                r={RING_RADIUS}
-              />
-              <circle
-                className="progress-ring-fg"
-                cx="50"
-                cy="50"
-                r={RING_RADIUS}
-                style={{
-                  strokeDasharray: RING_CIRCUMFERENCE,
-                  strokeDashoffset: ringOffset,
-                }}
-              />
-            </svg>
-
+            {/* Thin progress line with rotating status */}
             <div
-              className={`loading-wrap ${clicked && "loading-clicked"}`}
-              onMouseMove={(e) => handleMouseMove(e)}
+              className={`loading-track-wrap ${loaded ? "loading-track-done" : ""}`}
             >
-              <div className="loading-hover"></div>
-              <div className={`loading-button ${loaded && "loading-complete"}`}>
-                <div className="loading-container">
-                  <div className="loading-content">
-                    <div className="loading-content-in">
-                      Loading <span>{percent}%</span>
+              <div className="loading-track-meta">
+                <span className="loading-micro" key={microIndex} aria-live="polite">
+                  {MICRO_MESSAGES[microIndex]}
+                </span>
+                <span className="loading-track-count">
+                  {String(clampedPercent).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="loading-track">
+                <div
+                  className="loading-track-fill"
+                  style={{ transform: `scaleX(${clampedPercent / 100})` }}
+                />
+              </div>
+            </div>
+
+            {/* Existing pill/button mechanism (unchanged transition trick) */}
+            <div className="loading-progress-wrap">
+              <div
+                className={`loading-wrap ${clicked && "loading-clicked"}`}
+                onMouseMove={(e) => handleMouseMove(e)}
+              >
+                <div className="loading-hover"></div>
+                <div className={`loading-button ${loaded && "loading-complete"}`}>
+                  <div className="loading-container">
+                    <div className="loading-content">
+                      <div className="loading-content-in">
+                        Loading <span>{percent}%</span>
+                      </div>
                     </div>
+                    <div className="loading-box"></div>
                   </div>
-                  <div className="loading-box"></div>
-                </div>
-                <div className="loading-content2">
-                  <span>Welcome</span>
+                  <div className="loading-content2">
+                    <span>Welcome</span>
+                  </div>
                 </div>
               </div>
             </div>
