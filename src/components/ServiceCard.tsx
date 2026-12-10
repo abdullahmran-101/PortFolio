@@ -1,5 +1,5 @@
-
 import { ReactNode, useRef, MouseEvent } from "react";
+import "./styles/ServiceCard.css";
 
 export interface Service {
   title: string;
@@ -28,12 +28,14 @@ const ServiceCard = ({
     if (!card) return;
 
     const rect = card.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width; // 0 → 1
+    const py = (e.clientY - rect.top) / rect.height; // 0 → 1
 
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-    card.style.setProperty("--mx", `${x}%`);
-    card.style.setProperty("--my", `${y}%`);
+    card.style.setProperty("--mx", `${px * 100}%`);
+    card.style.setProperty("--my", `${py * 100}%`);
+    // gentle 3D tilt (max ±6°)
+    card.style.setProperty("--ry", `${(px - 0.5) * 12}deg`);
+    card.style.setProperty("--rx", `${(0.5 - py) * 12}deg`);
   };
 
   const handleLeave = () => {
@@ -42,6 +44,8 @@ const ServiceCard = ({
 
     card.style.setProperty("--mx", "50%");
     card.style.setProperty("--my", "50%");
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
   };
 
   return (
@@ -52,37 +56,34 @@ const ServiceCard = ({
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
       >
-        <div className="service-card-head">
-          <span className="service-card-index">
-            <span className="service-card-dot" aria-hidden="true" />
+        <div className="service-card-inner">
+          <div className="service-card-head">
+            <div className="service-card-icon">{icon}</div>
 
-            {String(index).padStart(2, "0")}
-
-            <span className="service-card-index-total">
-              /{String(total).padStart(2, "0")}
-            </span>
-          </span>
-
-          <div className="service-card-icon">
-            {icon}
-          </div>
-        </div>
-
-        <h3 className="service-card-title">{title}</h3>
-
-        <p className="service-card-desc">{description}</p>
-
-        {tags && tags.length > 0 && (
-          <div className="service-card-tags">
-            {tags.map((tag) => (
-              <span className="service-card-tag" key={tag}>
-                {tag}
+            <span className="service-card-index">
+              <span className="service-card-dot" aria-hidden="true" />
+              {String(index).padStart(2, "0")}
+              <span className="service-card-index-total">
+                /{String(total).padStart(2, "0")}
               </span>
-            ))}
+            </span>
           </div>
-        )}
 
-        <span className="service-card-line" aria-hidden="true" />
+          <h3 className="service-card-title">{title}</h3>
+          <p className="service-card-desc">{description}</p>
+
+          {tags && tags.length > 0 && (
+            <div className="service-card-tags">
+              {tags.map((tag) => (
+                <span className="service-card-tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <span className="service-card-line" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
