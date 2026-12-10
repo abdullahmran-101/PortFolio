@@ -1,13 +1,14 @@
+
 .services-section {
   position: relative;
   width: 100%;
-  padding: 140px 0 120px;
+  padding: 115px 0 100px;
   z-index: 20;
   overflow: hidden;
   perspective: 1000px;
 }
 
-/* ---- centered container (matches Landing/container1 pattern) ---- */
+/* Container */
 .services-container {
   position: relative;
   width: var(--cWidth);
@@ -16,7 +17,7 @@
   z-index: 2;
 }
 
-/* ---- ambient glow + dot grid, scoped to this section only ---- */
+/* Background effects */
 .services-glow {
   position: absolute;
   width: 420px;
@@ -27,92 +28,142 @@
   z-index: 0;
   opacity: 0.5;
 }
+
 .services-glow-1 {
   top: -140px;
   left: -100px;
-  background: radial-gradient(circle, rgba(194, 164, 255, 0.35), transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(194, 164, 255, 0.35),
+    transparent 70%
+  );
 }
+
 .services-glow-2 {
   bottom: -160px;
   right: -120px;
-  background: radial-gradient(circle, rgba(251, 141, 255, 0.28), transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(251, 141, 255, 0.28),
+    transparent 70%
+  );
 }
+
 .services-dotgrid {
   position: absolute;
   inset: 0;
   z-index: 0;
   opacity: 0.35;
-  background-image: radial-gradient(rgba(194, 164, 255, 0.25) 1px, transparent 1px);
+
+  background-image: radial-gradient(
+    rgba(194, 164, 255, 0.25) 1px,
+    transparent 1px
+  );
+
   background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse 60% 55% at 50% 35%, #000 0%, transparent 75%);
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 35%,
+    #000 0%,
+    transparent 75%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 60% 55% at 50% 35%,
+    #000 0%,
+    transparent 75%
+  );
+
   pointer-events: none;
 }
 
-/* ---- heading ---- */
+/* Heading */
 .services-heading {
   max-width: 640px;
-  margin: 0 0 60px;
+  margin: 0 0 38px;
 }
+
 .services-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, "Roboto Mono",
-    monospace;
-  font-size: 12px;
+
+  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, monospace;
+  font-size: 11px;
   letter-spacing: 3px;
   color: var(--accentColor);
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
+
 .services-eyebrow-line {
   width: 28px;
   height: 1px;
-  background: linear-gradient(90deg, var(--accentColor), transparent);
+  background: linear-gradient(
+    90deg,
+    var(--accentColor),
+    transparent
+  );
 }
+
 .services-title {
   font-family: "Geist", sans-serif;
   font-weight: 600;
-  font-size: 36px;
+  font-size: 38px;
   letter-spacing: 1px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: #eae5ec;
   text-transform: uppercase;
 }
+
 .services-subtitle {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
   color: #a9a3ad;
   font-weight: 300;
   margin: 0;
+  max-width: 540px;
 }
 
-/* ---- uniform grid — every card the same size ---- */
+/* Grid */
 .services-grid {
   position: relative;
   z-index: 2;
+
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-}
-.service-item {
-  display: block;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  align-items: stretch;
 }
 
-/* ---- notched HUD panel (not a plain rounded card) ---- */
+.service-item {
+  display: block;
+  min-width: 0;
+}
+
+/* Compact HUD Card */
 .service-card {
   --mx: 50%;
   --my: 50%;
-  --notch: 22px;
+  --notch: 18px;
+
   position: relative;
   height: 100%;
-  min-height: 260px;
+  min-height: 215px;
+
   display: flex;
   flex-direction: column;
-  padding: 30px 28px 28px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+
+  padding: 21px 22px 23px;
+
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.01)
+  );
+
   border: 1px solid rgba(194, 164, 255, 0.14);
+
   clip-path: polygon(
     0 0,
     calc(100% - var(--notch)) 0,
@@ -121,195 +172,311 @@
     var(--notch) 100%,
     0 calc(100% - var(--notch))
   );
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+
   overflow: hidden;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.5s ease, box-shadow 0.5s ease;
+
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
-/* cursor-tracked spotlight */
+/* Cursor spotlight */
 .service-card::before {
   content: "";
   position: absolute;
   inset: 0;
+
   background: radial-gradient(
-    circle 220px at var(--mx) var(--my),
-    rgba(194, 164, 255, 0.16),
+    circle 200px at var(--mx) var(--my),
+    rgba(194, 164, 255, 0.15),
     transparent 70%
   );
+
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
 }
+
 .service-item:hover .service-card::before {
   opacity: 1;
 }
+
 .service-item:hover .service-card {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
+
   border-color: rgba(194, 164, 255, 0.4);
-  box-shadow: 0 26px 60px -22px rgba(84, 0, 255, 0.4);
+
+  box-shadow: 0 20px 45px -22px rgba(84, 0, 255, 0.4);
 }
 
-/* HUD corner brackets on the two un-notched corners */
+/* Corner brackets */
 .service-card-corner {
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   pointer-events: none;
   opacity: 0.5;
-  transition: opacity 0.4s ease, border-color 0.4s ease;
+
+  transition: opacity 0.3s ease;
 }
+
 .service-card-corner-tl {
-  top: 14px;
-  left: 14px;
+  top: 11px;
+  left: 11px;
   border-top: 1.5px solid var(--accentColor);
   border-left: 1.5px solid var(--accentColor);
 }
+
 .service-card-corner-br {
-  bottom: 14px;
-  right: 14px;
+  bottom: 11px;
+  right: 11px;
   border-bottom: 1.5px solid var(--accentColor);
   border-right: 1.5px solid var(--accentColor);
 }
+
 .service-item:hover .service-card-corner {
   opacity: 1;
 }
 
-/* terminal-style index row */
+/* Card header */
 .service-card-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 17px;
 }
+
 .service-card-index {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, "Roboto Mono",
-    monospace;
-  font-size: 12px;
+
+  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, monospace;
+  font-size: 10px;
   letter-spacing: 1px;
   color: rgba(194, 164, 255, 0.65);
 }
+
 .service-card-index-total {
   color: rgba(194, 164, 255, 0.3);
 }
+
 .service-card-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accentColor);
   box-shadow: 0 0 8px 1px rgba(194, 164, 255, 0.7);
+
   animation: servicePulse 2.4s ease-in-out infinite;
 }
+
 @keyframes servicePulse {
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.4;
     transform: scale(0.85);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.15);
   }
 }
 
+/* Icon */
 .service-card-icon {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+
+  border-radius: 9px;
   color: var(--accentColor);
-  background: linear-gradient(160deg, rgba(194, 164, 255, 0.14), rgba(194, 164, 255, 0.02));
+
+  background: linear-gradient(
+    160deg,
+    rgba(194, 164, 255, 0.14),
+    rgba(194, 164, 255, 0.02)
+  );
+
   border: 1px solid rgba(194, 164, 255, 0.2);
-  box-shadow: 0 0 22px -6px rgba(194, 164, 255, 0.35);
-}
-.service-card-icon svg {
-  width: 20px;
-  height: 20px;
+
+  box-shadow: 0 0 18px -6px rgba(194, 164, 255, 0.35);
 }
 
-.service-card-title {
-  margin: 0 0 10px;
-  font-size: 17px;
-  font-weight: 600;
-  color: #eae5ec;
-  letter-spacing: 0.3px;
+.service-card-icon svg {
+  width: 18px;
+  height: 18px;
 }
+
+/* Typography */
+.service-card-title {
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+
+  color: #eae5ec;
+  letter-spacing: 0.2px;
+}
+
 .service-card-desc {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.65;
+
+  font-size: 12px;
+  line-height: 1.7;
+
   color: #a9a3ad;
   font-weight: 300;
+
   flex-grow: 1;
 }
 
+/* Tags */
 .service-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 20px;
+  gap: 6px;
+  margin-top: 15px;
 }
+
 .service-card-tag {
-  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, "Roboto Mono",
-    monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.4px;
-  padding: 5px 10px;
+  font-family: "Geist", "SFMono-Regular", Menlo, Monaco, monospace;
+
+  font-size: 9px;
+  letter-spacing: 0.3px;
+
+  padding: 4px 8px;
+
   border-radius: 20px;
   color: #d6c9ff;
+
   background: rgba(194, 164, 255, 0.08);
   border: 1px solid rgba(194, 164, 255, 0.16);
-  transition: border-color 0.3s ease, background 0.3s ease;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
+
 .service-item:hover .service-card-tag {
   border-color: rgba(194, 164, 255, 0.35);
   background: rgba(194, 164, 255, 0.13);
 }
 
+/* Bottom accent line */
 .service-card-line {
   position: absolute;
-  left: 28px;
-  right: 28px;
+  left: 22px;
+  right: 22px;
   bottom: 0;
+
   height: 2px;
-  background: linear-gradient(90deg, var(--accentColor), rgba(251, 141, 255, 0.6));
+
+  background: linear-gradient(
+    90deg,
+    var(--accentColor),
+    rgba(251, 141, 255, 0.6)
+  );
+
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .service-item:hover .service-card-line {
   transform: scaleX(1);
 }
 
-/* ---- responsive — same uniform grid at every size ---- */
-@media only screen and (min-width: 640px) {
+/* Tablet */
+@media only screen and (max-width: 1023px) {
+  .services-section {
+    padding: 95px 0 85px;
+  }
+
   .services-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .services-heading {
+    margin-bottom: 32px;
   }
 }
-@media only screen and (min-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 26px;
+
+/* Mobile */
+@media only screen and (max-width: 639px) {
+  .services-section {
+    padding: 75px 0 70px;
   }
+
+  .services-heading {
+    margin-bottom: 28px;
+  }
+
   .services-title {
-    font-size: 44px;
+    font-size: 32px;
+  }
+
+  .services-subtitle {
+    font-size: 13px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .service-card {
+    min-height: 195px;
+    padding: 19px 20px 22px;
+  }
+
+  .service-card-head {
+    margin-bottom: 15px;
+  }
+
+  .service-card-title {
+    font-size: 16px;
+  }
+
+  .service-card-desc {
+    font-size: 12px;
   }
 }
+
+/* Large screens */
 @media only screen and (min-width: 1600px) {
   .services-grid {
-    gap: 30px;
+    gap: 22px;
   }
+
   .services-title {
-    font-size: 52px;
+    font-size: 46px;
   }
-  .services-subtitle {
-    font-size: 17px;
+
+  .service-card {
+    min-height: 225px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-line,
+  .service-card-tag {
+    transition: none;
+  }
+
+  .service-card-dot {
+    animation: none;
   }
 }
