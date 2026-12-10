@@ -1,91 +1,124 @@
 
-import { ReactNode, useRef, MouseEvent } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export interface Service {
-  title: string;
-  description: string;
-  tags?: string[];
-  icon: ReactNode;
-}
+import ServiceCard from "./ServiceCard";
+import { services } from "./data/services";
+import "./styles/Services.css";
 
-interface ServiceCardProps extends Service {
-  index: number;
-  total: number;
-}
+gsap.registerPlugin(ScrollTrigger);
 
-const ServiceCard = ({
-  title,
-  description,
-  tags,
-  icon,
-  index,
-  total,
-}: ServiceCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
+const Services = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
-  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
-    const card = cardRef.current;
-    if (!card) return;
+  useEffect(() => {
+    const section = sectionRef.current;
+    const grid = gridRef.current;
 
-    const rect = card.getBoundingClientRect();
+    if (!section || !grid) return;
 
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    const cards =
+      grid.querySelectorAll<HTMLElement>(".service-item");
 
-    card.style.setProperty("--mx", `${x}%`);
-    card.style.setProperty("--my", `${y}%`);
-  };
+    if (!cards.length) return;
 
-  const handleLeave = () => {
-    const card = cardRef.current;
-    if (!card) return;
+    const ctx = gsap.context(() => {
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-    card.style.setProperty("--mx", "50%");
-    card.style.setProperty("--my", "50%");
-  };
+      if (prefersReducedMotion) {
+        gsap.set(cards, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        });
+        return;
+      }
+
+      gsap.fromTo(
+        cards,
+        {
+          opacity: 0,
+          y: 35,
+          scale: 0.97,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.75,
+          ease: "power3.out",
+          stagger: 0.1,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 78%",
+            once: true,
+          },
+        }
+      );
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="service-item">
+    <section
+      className="services-section"
+      id="services"
+      ref={sectionRef}
+    >
       <div
-        className="service-card"
-        ref={cardRef}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-      >
-        <div className="service-card-head">
-          <span className="service-card-index">
-            <span className="service-card-dot" aria-hidden="true" />
+        className="services-glow services-glow-1"
+        aria-hidden="true"
+      />
 
-            {String(index).padStart(2, "0")}
+      <div
+        className="services-glow services-glow-2"
+        aria-hidden="true"
+      />
 
-            <span className="service-card-index-total">
-              /{String(total).padStart(2, "0")}
-            </span>
+      <div
+        className="services-dotgrid"
+        aria-hidden="true"
+      />
+
+      <div className="services-container">
+        <div className="services-heading">
+          <span className="services-eyebrow">
+            <span className="services-eyebrow-line" />
+            WHAT I OFFER
           </span>
 
-          <div className="service-card-icon">
-            {icon}
-          </div>
+          <h2 className="services-title">
+            Services
+          </h2>
+
+          <p className="services-subtitle">
+            End-to-end AI and data engineering — from intelligent
+            models to production-ready products.
+          </p>
         </div>
 
-        <h3 className="service-card-title">{title}</h3>
-
-        <p className="service-card-desc">{description}</p>
-
-        {tags && tags.length > 0 && (
-          <div className="service-card-tags">
-            {tags.map((tag) => (
-              <span className="service-card-tag" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <span className="service-card-line" aria-hidden="true" />
+        <div
+          className="services-grid"
+          ref={gridRef}
+        >
+          {services.map((service, i) => (
+            <ServiceCard
+              key={service.title}
+              index={i + 1}
+              total={services.length}
+              {...service}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
-export default ServiceCard;
+export default Services;
