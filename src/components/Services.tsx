@@ -1,72 +1,91 @@
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ServiceCard from "./ServiceCard";
-import { services } from "./data/services";
-import "./styles/Services.css";
 
-gsap.registerPlugin(ScrollTrigger);
+import { ReactNode, useRef, MouseEvent } from "react";
 
-const Services = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
+export interface Service {
+  title: string;
+  description: string;
+  tags?: string[];
+  icon: ReactNode;
+}
 
-  useEffect(() => {
-    const cards = gridRef.current?.querySelectorAll<HTMLElement>(".service-item");
-    if (!cards || !cards.length) return;
+interface ServiceCardProps extends Service {
+  index: number;
+  total: number;
+}
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 50, rotateX: -6 },
-        {
-          opacity: 1,
-          y: 0,
-          rotateX: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.09,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-          },
-        }
-      );
-    }, sectionRef);
+const ServiceCard = ({
+  title,
+  description,
+  tags,
+  icon,
+  index,
+  total,
+}: ServiceCardProps) => {
+  const cardRef = useRef<HTMLDivElement>(null);
 
-    return () => ctx.revert();
-  }, []);
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const rect = card.getBoundingClientRect();
+
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+    card.style.setProperty("--mx", `${x}%`);
+    card.style.setProperty("--my", `${y}%`);
+  };
+
+  const handleLeave = () => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    card.style.setProperty("--mx", "50%");
+    card.style.setProperty("--my", "50%");
+  };
 
   return (
-    <section className="services-section" id="services" ref={sectionRef}>
-      <div className="services-glow services-glow-1" aria-hidden="true" />
-      <div className="services-glow services-glow-2" aria-hidden="true" />
-      <div className="services-dotgrid" aria-hidden="true" />
-      <div className="services-container">
-        <div className="services-heading">
-          <span className="services-eyebrow">
-            <span className="services-eyebrow-line" />
-            WHAT I OFFER
+    <div className="service-item">
+      <div
+        className="service-card"
+        ref={cardRef}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+      >
+        <div className="service-card-head">
+          <span className="service-card-index">
+            <span className="service-card-dot" aria-hidden="true" />
+
+            {String(index).padStart(2, "0")}
+
+            <span className="service-card-index-total">
+              /{String(total).padStart(2, "0")}
+            </span>
           </span>
-          <h2 className="services-title">Services</h2>
-          <p className="services-subtitle">
-            End-to-end AI and data engineering — from a trained model to a
-            shipped product.
-          </p>
+
+          <div className="service-card-icon">
+            {icon}
+          </div>
         </div>
-        <div className="services-grid" ref={gridRef}>
-          {services.map((service, i) => (
-            <ServiceCard
-              key={service.title}
-              index={i + 1}
-              total={services.length}
-              {...service}
-            />
-          ))}
-        </div>
+
+        <h3 className="service-card-title">{title}</h3>
+
+        <p className="service-card-desc">{description}</p>
+
+        {tags && tags.length > 0 && (
+          <div className="service-card-tags">
+            {tags.map((tag) => (
+              <span className="service-card-tag" key={tag}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <span className="service-card-line" aria-hidden="true" />
       </div>
-    </section>
+    </div>
   );
 };
 
-export default Services;
+export default ServiceCard;
