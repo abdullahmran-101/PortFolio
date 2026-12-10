@@ -1,3 +1,4 @@
+
 import "./styles/Career.css";
 
 const Career = () => {
@@ -8,25 +9,30 @@ const Career = () => {
           My career <span>&</span>
           <br /> experience
         </h2>
+
         <div className="career-info">
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
+
+          {/* 2024 */}
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>AI/ML Fellow</h4>
-                <h5>ACM UET × DevSinc</h5>
+                <h4>AI/ML Intern</h4>
+                <h5>Comsi Code</h5>
               </div>
               <h3>2024</h3>
             </div>
             <p>
-              Developed supervised ML models for healthcare predictive
-              analytics, reaching 90% accuracy on a clinical body-fat
-              prediction dataset, and learned to deploy ML models in 
-              production using Flask and Streamlit
+              Worked on machine learning workflows, data preprocessing,
+              model development, and evaluation. Gained practical
+              experience in building predictive models and applying
+              AI/ML techniques to real-world problems.
             </p>
           </div>
+
+          {/* 2025 */}
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
@@ -36,41 +42,63 @@ const Career = () => {
               <h3>2025</h3>
             </div>
             <p>
-              Contributed to ML initiatives spanning data preprocessing,
-              predictive modeling, and experimentation — translating data and
-              modeling requirements into practical technical solutions.
+              Contributed to machine learning initiatives, technical
+              workshops, and collaborative projects, supporting
+              student learning and practical ML experimentation.
             </p>
           </div>
+
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>AI/ML Intern</h4>
-                <h5>Safe X Solutions</h5>
+                <h4>AI/ML Fellow</h4>
+                <h5>ACM UET × Devsinc</h5>
               </div>
-              <h3>2026</h3>
+              <h3>2025</h3>
             </div>
             <p>
-              Built and evaluated classification, regression, and predictive
-              analytics models, applying feature engineering,
-              hyperparameter optimization, and error analysis to close
-              performance gaps.
+              Developed supervised machine learning models for
+              healthcare predictive analytics, achieving 90% accuracy
+              on a clinical body-fat prediction dataset. Explored
+              model deployment using Flask and Streamlit.
             </p>
           </div>
+
+          {/* 2025 - 2026 */}
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
+                <h4>Junior AI/ML Engineer</h4>
+                <h5>Sunsprinkle</h5>
+              </div>
+              <h3>Nov 2025 – Oct 2026</h3>
+            </div>
+            <p>
+              Built production-ready AI/ML solutions, developing
+              FastAPI backends and integrating LLMs, RAG pipelines,
+              embeddings, and vector databases. Improved RAG accuracy
+              by 10% and reduced response latency by approximately 30%
+              through optimized retrieval and reranking.
+            </p>
+          </div>
+
+          {/* Present */}
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
                 <h4>Freelance AI/ML Engineer</h4>
                 <h5>Self-Employed</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>Nov 2026 – Present</h3>
             </div>
             <p>
-              Delivering end-to-end AI/ML solutions for independent clients —
-              LLM applications, RAG pipelines, AI agents, backend APIs, and
-              intelligent automation — with an emphasis on reliability and
-              real-world usability.
+              Building end-to-end AI solutions for independent clients,
+              specializing in Generative AI, LLM applications, RAG
+              systems, AI agents, Python backend development, and
+              intelligent automation.
             </p>
           </div>
+
         </div>
       </div>
     </div>
