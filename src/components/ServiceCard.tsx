@@ -57,17 +57,15 @@ const ServiceCard = ({
         onMouseLeave={handleLeave}
       >
         <div className="service-card-inner">
-          <div className="service-card-head">
-            <div className="service-card-icon">{icon}</div>
-
-            <span className="service-card-index">
-              <span className="service-card-dot" aria-hidden="true" />
-              {String(index).padStart(2, "0")}
-              <span className="service-card-index-total">
-                /{String(total).padStart(2, "0")}
-              </span>
+          <span className="service-card-index">
+            <span className="service-card-dot" aria-hidden="true" />
+            {String(index).padStart(2, "0")}
+            <span className="service-card-index-total">
+              /{String(total).padStart(2, "0")}
             </span>
-          </div>
+          </span>
+
+          <div className="service-card-icon">{icon}</div>
 
           <h3 className="service-card-title">{title}</h3>
           <p className="service-card-desc">{description}</p>
