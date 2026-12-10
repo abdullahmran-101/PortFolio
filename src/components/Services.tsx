@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,97 +15,92 @@ const Services = () => {
   useEffect(() => {
     const section = sectionRef.current;
     const grid = gridRef.current;
-
     if (!section || !grid) return;
 
-    const cards =
-      grid.querySelectorAll<HTMLElement>(".service-item");
-
+    const cards = grid.querySelectorAll<HTMLElement>(".service-item");
+    const headingParts = section.querySelectorAll<HTMLElement>(
+      ".services-eyebrow, .services-title, .services-subtitle"
+    );
+    const glows = section.querySelectorAll<HTMLElement>(".services-glow");
     if (!cards.length) return;
 
     const ctx = gsap.context(() => {
-      const prefersReducedMotion = window.matchMedia(
+      const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      if (prefersReducedMotion) {
-        gsap.set(cards, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-        });
+      if (reduceMotion) {
+        gsap.set([...headingParts, ...cards], { opacity: 1, y: 0, scale: 1 });
         return;
       }
 
+      // heading: eyebrow → title → subtitle
+      gsap.from(headingParts, {
+        opacity: 0,
+        y: 24,
+        duration: 0.7,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: section, start: "top 82%", once: true },
+      });
+
+      // cards: ripple in from the first card across the grid
       gsap.fromTo(
         cards,
-        {
-          opacity: 0,
-          y: 35,
-          scale: 0.97,
-        },
+        { opacity: 0, y: 40, scale: 0.96 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
           duration: 0.75,
           ease: "power3.out",
-          stagger: 0.1,
+          stagger: { each: 0.09, grid: "auto", from: "start" },
           clearProps: "transform",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
-          },
+          scrollTrigger: { trigger: grid, start: "top 85%", once: true },
         }
       );
+
+      // soft parallax on the background glows
+      glows.forEach((glow, i) => {
+        gsap.to(glow, {
+          yPercent: i === 0 ? 25 : -25,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+      });
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      className="services-section"
-      id="services"
-      ref={sectionRef}
-    >
-      <div
-        className="services-glow services-glow-1"
-        aria-hidden="true"
-      />
-
-      <div
-        className="services-glow services-glow-2"
-        aria-hidden="true"
-      />
-
-      <div
-        className="services-dotgrid"
-        aria-hidden="true"
-      />
+    <section className="services-section" id="services" ref={sectionRef}>
+      <div className="services-glow services-glow-1" aria-hidden="true" />
+      <div className="services-glow services-glow-2" aria-hidden="true" />
+      <div className="services-dotgrid" aria-hidden="true" />
 
       <div className="services-container">
-        <div className="services-heading">
+        <header className="services-heading">
           <span className="services-eyebrow">
             <span className="services-eyebrow-line" />
             WHAT I OFFER
+            <span className="services-eyebrow-line" />
           </span>
 
-          <h2 className="services-title">
-            Services
-          </h2>
+          <h2 className="services-title">Services</h2>
 
           <p className="services-subtitle">
-            End-to-end AI and data engineering — from intelligent
-            models to production-ready products.
+            End-to-end AI and data engineering — from intelligent models to
+            production-ready products.
           </p>
-        </div>
+        </header>
 
-        <div
-          className="services-grid"
-          ref={gridRef}
-        >
+        <div className="services-grid" ref={gridRef}>
           {services.map((service, i) => (
             <ServiceCard
               key={service.title}
