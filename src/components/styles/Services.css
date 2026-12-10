@@ -1,9 +1,8 @@
-/* Replaces all existing .service-item / .service-card* rules.
-   Delete the old ones so nothing (min-height, fixed height, big padding) conflicts. */
+/* Replaces all existing .service-item / .service-card* rules. */
 
 .service-item {
   perspective: 900px;
-  height: auto;          /* card is only as tall as its content */
+  height: auto;
   min-height: 0;
   transition: filter 0.35s ease;
 }
@@ -12,99 +11,78 @@
   filter: drop-shadow(0 14px 30px rgba(170, 66, 255, 0.35));
 }
 
-/* outer shell = gradient border that follows the cursor */
+/* outer shell = cursor-following gradient border */
 .service-card {
   --mx: 50%;
   --my: 50%;
   --rx: 0deg;
   --ry: 0deg;
-  --cut: 26px;
+  --a: 30px; /* big cuts: top-left + bottom-right */
+  --b: 10px; /* small cuts: top-right + bottom-left */
 
   position: relative;
   padding: 1px;
   height: auto;
   background: radial-gradient(
-    240px circle at var(--mx) var(--my),
+    260px circle at var(--mx) var(--my),
     #c084ff,
-    rgba(170, 66, 255, 0.22) 70%
+    rgba(170, 66, 255, 0.2) 70%
   );
-  /* chamfered top-right + bottom-left corners */
   clip-path: polygon(
-    0 0,
-    calc(100% - var(--cut)) 0,
-    100% var(--cut),
-    100% 100%,
-    var(--cut) 100%,
-    0 calc(100% - var(--cut))
+    0 var(--a),
+    var(--a) 0,
+    calc(100% - var(--b)) 0,
+    100% var(--b),
+    100% calc(100% - var(--a)),
+    calc(100% - var(--a)) 100%,
+    var(--b) 100%,
+    0 calc(100% - var(--b))
   );
   transform: rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
 
-/* inner surface with cursor spotlight */
+/* inner surface, everything centered */
 .service-card-inner {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 10px;
-  padding: 18px 20px 20px;
+  padding: 20px 22px 24px;
   background:
     radial-gradient(
-      220px circle at var(--mx) var(--my),
-      rgba(170, 66, 255, 0.18),
+      240px circle at var(--mx) var(--my),
+      rgba(170, 66, 255, 0.2),
       transparent 70%
     ),
     #0d0b16;
   clip-path: polygon(
-    0 0,
-    calc(100% - var(--cut) + 1px) 0,
-    100% calc(var(--cut) - 1px),
-    100% 100%,
-    calc(var(--cut) - 1px) 100%,
-    0 calc(100% - var(--cut) + 1px)
+    0 calc(var(--a) - 1px),
+    calc(var(--a) - 1px) 0,
+    calc(100% - var(--b) + 1px) 0,
+    100% calc(var(--b) - 1px),
+    100% calc(100% - var(--a) + 1px),
+    calc(100% - var(--a) + 1px) 100%,
+    calc(var(--b) - 1px) 100%,
+    0 calc(100% - var(--b) + 1px)
   );
 }
 
-/* head: icon left, counter right */
-.service-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-right: calc(var(--cut) * 0.6); /* keep clear of the cut corner */
-}
-
-.service-card-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  color: #d9b3ff;
-  background: rgba(170, 66, 255, 0.14);
-  border: 1px solid rgba(170, 66, 255, 0.35);
-  transition: transform 0.35s ease, background 0.35s ease;
-}
-
-.service-card-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.service-card:hover .service-card-icon {
-  transform: translateY(-3px) rotate(-6deg) scale(1.08);
-  background: rgba(170, 66, 255, 0.28);
-}
-
+/* counter pill, centered at the top */
 .service-card-index {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 2px 12px;
   font-size: var(--fs-meta, 0.8rem);
   letter-spacing: 1px;
   font-variant-numeric: tabular-nums;
-  opacity: 0.85;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 66, 255, 0.35);
+  background: rgba(170, 66, 255, 0.1);
 }
 
 .service-card-index-total {
@@ -125,6 +103,51 @@
   100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
 }
 
+/* hexagon icon with gradient edge */
+.service-card-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 62px;
+  margin-top: 4px;
+  color: #e3c6ff;
+  background: linear-gradient(160deg, #c084ff, rgba(170, 66, 255, 0.25));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: transform 0.4s ease;
+}
+
+.service-card-icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #15101f;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: background 0.35s ease;
+}
+
+.service-card-icon svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.service-card:hover .service-card-icon {
+  transform: translateY(-4px) rotate(60deg) scale(1.06);
+}
+
+.service-card:hover .service-card-icon svg {
+  transform: rotate(-60deg); /* keep the glyph upright */
+}
+
+.service-card:hover .service-card-icon::before {
+  background: #241338;
+}
+
+.service-card-icon svg {
+  transition: transform 0.4s ease;
+}
+
 /* text */
 .service-card-title {
   margin: 4px 0 0;
@@ -136,6 +159,7 @@
 
 .service-card-desc {
   margin: 0;
+  max-width: 34ch;
   font-size: var(--fs-body, 0.95rem);
   line-height: 1.5;
   font-weight: 300;
@@ -146,6 +170,7 @@
 .service-card-tags {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   margin-top: 4px;
 }
@@ -167,32 +192,28 @@
   transform: translateY(-2px);
 }
 
-/* bottom accent line grows on hover */
+/* bottom accent line grows from the center */
 .service-card-line {
   position: absolute;
-  left: 0;
+  left: 50%;
   bottom: 0;
   height: 2px;
   width: 0;
-  background: linear-gradient(90deg, #aa42ff, #f2c0ff);
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #c084ff, transparent);
   transition: width 0.45s ease;
 }
 
 .service-card:hover .service-card-line {
-  width: 100%;
+  width: 70%;
 }
 
-/* touch + reduced motion: no tilt */
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .service-card {
-    transform: none !important;
-  }
-  .service-card-dot {
-    animation: none;
-  }
+  .service-card { transform: none !important; }
+  .service-card-dot { animation: none; }
 }
 
 @media (max-width: 600px) {
-  .service-card { --cut: 20px; }
-  .service-card-inner { padding: 16px 16px 18px; }
+  .service-card { --a: 22px; --b: 8px; }
+  .service-card-inner { padding: 18px 16px 22px; }
 }
