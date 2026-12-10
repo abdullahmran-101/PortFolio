@@ -21,6 +21,12 @@ const projects: Project[] = [
     image: ["/images/projects/h2.webp"]
   },
   {
+  name: "Footfall Counter",
+  category: "Real-Time People Counting & Tracking",
+  tools: "Python, YOLO, ByteTrack, RT-DETR, OpenCV, Computer Vision",
+  image: ["/images/projects/footfall.webp"]
+},
+  {
     name: "AgentFlow AI",
     category: "Multi-Provider Agentic AI Platform",
     tools: "LangGraph, LangChain, FastAPI, SQLite, Groq, Gemini, SSE, Open Router, Docker",
