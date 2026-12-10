@@ -1,219 +1,129 @@
-/* Replaces all existing .service-item / .service-card* rules. */
+/* Replaces your existing Services.css.
+   Uses the shared type-scale variables (put them in global CSS, see Career.css). */
 
-.service-item {
-  perspective: 900px;
-  height: auto;
-  min-height: 0;
-  transition: filter 0.35s ease;
-}
-
-.service-item:hover {
-  filter: drop-shadow(0 14px 30px rgba(170, 66, 255, 0.35));
-}
-
-/* outer shell = cursor-following gradient border */
-.service-card {
-  --mx: 50%;
-  --my: 50%;
-  --rx: 0deg;
-  --ry: 0deg;
-  --a: 30px; /* big cuts: top-left + bottom-right */
-  --b: 10px; /* small cuts: top-right + bottom-left */
-
+.services-section {
   position: relative;
-  padding: 1px;
-  height: auto;
-  background: radial-gradient(
-    260px circle at var(--mx) var(--my),
-    #c084ff,
-    rgba(170, 66, 255, 0.2) 70%
-  );
-  clip-path: polygon(
-    0 var(--a),
-    var(--a) 0,
-    calc(100% - var(--b)) 0,
-    100% var(--b),
-    100% calc(100% - var(--a)),
-    calc(100% - var(--a)) 100%,
-    var(--b) 100%,
-    0 calc(100% - var(--b))
-  );
-  transform: rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.25s ease-out;
-  will-change: transform;
+  display: flex;
+  justify-content: center;
+  padding: 120px 0;
+  overflow: hidden;
+  z-index: 70;
 }
 
-/* inner surface, everything centered */
-.service-card-inner {
+/* ---------- Background ---------- */
+.services-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.services-glow-1 {
+  top: -120px;
+  left: -140px;
+  background: #7f40ff;
+}
+
+.services-glow-2 {
+  bottom: -140px;
+  right: -140px;
+  background: #aa42ff;
+}
+
+.services-dotgrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Layout ---------- */
+.services-container {
   position: relative;
+  z-index: 1;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ---------- Heading (all centered) ---------- */
+.services-heading {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
-  padding: 20px 22px 24px;
-  background:
-    radial-gradient(
-      240px circle at var(--mx) var(--my),
-      rgba(170, 66, 255, 0.2),
-      transparent 70%
-    ),
-    #0d0b16;
-  clip-path: polygon(
-    0 calc(var(--a) - 1px),
-    calc(var(--a) - 1px) 0,
-    calc(100% - var(--b) + 1px) 0,
-    100% calc(var(--b) - 1px),
-    100% calc(100% - var(--a) + 1px),
-    calc(100% - var(--a) + 1px) 100%,
-    calc(var(--b) - 1px) 100%,
-    0 calc(100% - var(--b) + 1px)
-  );
+  gap: 16px;
+  margin-bottom: 64px;
 }
 
-/* counter pill, centered at the top */
-.service-card-index {
+.services-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 12px;
-  font-size: var(--fs-meta, 0.8rem);
-  letter-spacing: 1px;
-  font-variant-numeric: tabular-nums;
-  border-radius: 999px;
-  border: 1px solid rgba(170, 66, 255, 0.35);
-  background: rgba(170, 66, 255, 0.1);
+  gap: 14px;
+  font-size: var(--fs-meta, 0.875rem);
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: #c084ff;
 }
 
-.service-card-index-total {
-  opacity: 0.45;
+.services-eyebrow-line {
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c084ff);
 }
 
-.service-card-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-  animation: card-pulse 1.8s infinite;
+.services-eyebrow-line:last-child {
+  background: linear-gradient(270deg, transparent, #c084ff);
 }
 
-@keyframes card-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
-  70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-}
-
-/* hexagon icon with gradient edge */
-.service-card-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 62px;
-  margin-top: 4px;
-  color: #e3c6ff;
-  background: linear-gradient(160deg, #c084ff, rgba(170, 66, 255, 0.25));
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: transform 0.4s ease;
-}
-
-.service-card-icon::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  background: #15101f;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: background 0.35s ease;
-}
-
-.service-card-icon svg {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-
-.service-card:hover .service-card-icon {
-  transform: translateY(-4px) rotate(60deg) scale(1.06);
-}
-
-.service-card:hover .service-card-icon svg {
-  transform: rotate(-60deg); /* keep the glyph upright */
-}
-
-.service-card:hover .service-card-icon::before {
-  background: #241338;
-}
-
-.service-card-icon svg {
-  transition: transform 0.4s ease;
-}
-
-/* text */
-.service-card-title {
-  margin: 4px 0 0;
-  font-size: var(--fs-card-title, 1.25rem);
-  line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: 0.3px;
-}
-
-.service-card-desc {
+.services-title {
   margin: 0;
-  max-width: 34ch;
-  font-size: var(--fs-body, 0.95rem);
-  line-height: 1.5;
+  font-size: var(--fs-section-title, clamp(2.5rem, 5vw, 4.375rem));
+  line-height: 1.05;
+  font-weight: 400;
+  background: linear-gradient(0deg, #7f40ff, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.services-subtitle {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--fs-body, 1rem);
   font-weight: 300;
-  opacity: 0.8;
+  line-height: 1.6;
+  opacity: 0.75;
 }
 
-/* tags */
-.service-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 4px;
+/* ---------- Grid ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start; /* cards keep their own height, no stretched empty space */
 }
 
-.service-card-tag {
-  padding: 3px 10px;
-  font-size: var(--fs-meta, 0.8rem);
-  border-radius: 999px;
-  border: 1px solid rgba(170, 66, 255, 0.35);
-  background: rgba(170, 66, 255, 0.1);
-  transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.service-card:hover .service-card-tag {
-  background: rgba(170, 66, 255, 0.22);
-}
-
-.service-card-tag:hover {
-  transform: translateY(-2px);
-}
-
-/* bottom accent line grows from the center */
-.service-card-line {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: 2px;
-  width: 0;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #c084ff, transparent);
-  transition: width 0.45s ease;
-}
-
-.service-card:hover .service-card-line {
-  width: 70%;
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .service-card { transform: none !important; }
-  .service-card-dot { animation: none; }
+/* ---------- Responsive ---------- */
+@media (max-width: 1025px) {
+  .services-section { padding: 90px 0; }
+  .services-heading { margin-bottom: 48px; }
 }
 
 @media (max-width: 600px) {
-  .service-card { --a: 22px; --b: 8px; }
-  .service-card-inner { padding: 18px 16px 22px; }
+  .services-section { padding: 70px 0; }
+  .services-grid { grid-template-columns: 1fr; gap: 18px; }
+  .services-eyebrow-line { width: 24px; }
+  .services-glow { width: 320px; height: 320px; }
 }
