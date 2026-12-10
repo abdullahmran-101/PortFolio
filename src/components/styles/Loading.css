@@ -1,3 +1,10 @@
+:root {
+  --load-accent: #a87cff;
+  --load-accent-soft: rgba(168, 124, 255, 0.55);
+  --load-text: #f0edff;
+  --load-muted: rgba(207, 207, 248, 0.6);
+}
+
 .loading-screen {
   position: fixed;
   width: 100vw;
@@ -11,289 +18,6 @@
   overflow: hidden;
 }
 
-/* =========================================================
-   Center stack: character + greeting + progress/pill
-   ========================================================= */
-.loading-center {
-  position: relative;
-  z-index: 8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  row-gap: clamp(10px, 2.2vh, 22px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.loading-center-exit {
-  opacity: 0;
-  transform: translateY(-18px) scale(0.98);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-/* =========================================================
-   3D faceted core ("gem") — the loading mascot
-   ========================================================= */
-.loading-character-scale {
-  position: relative;
-  transition: transform 0.4s ease-out;
-  will-change: transform;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.character-3d-stage {
-  width: clamp(150px, 24vw, 230px);
-  height: clamp(150px, 24vw, 230px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 900px;
-}
-
-.character-3d-tilt {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  transition: transform 0.35s cubic-bezier(0.22, 0.9, 0.32, 1);
-}
-
-.character-3d-spin {
-  position: relative;
-  width: 92px;
-  height: 96px;
-  transform-style: preserve-3d;
-  animation: gemSpin 9s linear infinite;
-}
-
-.gem-facet {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 92px;
-  height: 96px;
-  margin: -48px 0 0 -46px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
-  backface-visibility: hidden;
-}
-
-.gem-cap-top {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 92px;
-  height: 92px;
-  margin: -46px 0 0 -46px;
-  transform: rotateX(90deg) translateZ(48px);
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  background: radial-gradient(
-    circle at 35% 30%,
-    rgba(255, 255, 255, 0.95),
-    rgba(206, 190, 255, 0.6) 55%,
-    rgba(120, 90, 220, 0.4) 100%
-  );
-}
-
-.gem-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #ffffff 0%,
-    #c9b6ff 42%,
-    rgba(168, 124, 255, 0.4) 72%,
-    transparent 100%
-  );
-  filter: blur(3px);
-  animation: coreGlow 2.4s ease-in-out infinite;
-}
-
-.gem-highlight {
-  position: absolute;
-  top: 16%;
-  left: 20%;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 70%);
-  filter: blur(2px);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-.gem-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  border: 1.4px solid rgba(168, 124, 255, 0.4);
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-.ring-outer {
-  width: 150px;
-  height: 150px;
-  margin: -75px 0 0 -75px;
-  transform: rotateX(78deg) rotateZ(0deg);
-  animation: ringSpinOuter 7s linear infinite;
-}
-.ring-inner {
-  width: 116px;
-  height: 116px;
-  margin: -58px 0 0 -58px;
-  border-color: rgba(216, 200, 255, 0.5);
-  transform: rotateX(78deg) rotateZ(0deg);
-  animation: ringSpinInner 5s linear infinite reverse;
-  animation-delay: -1.4s;
-}
-
-.gem-shadow {
-  width: 84px;
-  height: 14px;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 70%);
-  filter: blur(2px);
-}
-
-/* A quick, celebratory flash the moment loading finishes */
-.loading-character-celebrate .character-3d-spin {
-  animation: gemSpin 9s linear infinite, gemPulse 0.7s ease-out;
-}
-
-@keyframes gemSpin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-@keyframes ringSpinOuter {
-  from { transform: rotateX(78deg) rotateZ(0deg); }
-  to { transform: rotateX(78deg) rotateZ(360deg); }
-}
-@keyframes ringSpinInner {
-  from { transform: rotateX(78deg) rotateZ(0deg); }
-  to { transform: rotateX(78deg) rotateZ(360deg); }
-}
-@keyframes coreGlow {
-  0%, 100% { opacity: 0.78; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.18); }
-}
-@keyframes gemPulse {
-  0% { filter: brightness(1); }
-  40% { filter: brightness(1.7); }
-  100% { filter: brightness(1); }
-}
-
-/* =========================================================
-   Greeting + micro-messages
-   ========================================================= */
-.loading-greeting-wrap {
-  text-align: center;
-  transition: opacity 0.5s ease;
-}
-.greeting-fade {
-  opacity: 0.4;
-}
-.loading-greeting {
-  margin: 0;
-  font-weight: 600;
-  font-size: clamp(20px, 3.4vw, 34px);
-  letter-spacing: 0.2px;
-  color: #f0edff;
-}
-.loading-greeting-char {
-  display: inline-block;
-  opacity: 0;
-  animation: charReveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-.loading-subgreeting {
-  margin: 6px 0 0;
-  font-size: clamp(12px, 1.4vw, 15px);
-  font-weight: 400;
-  letter-spacing: 0.4px;
-  color: rgba(207, 207, 248, 0.65);
-  opacity: 0;
-  animation: subFadeIn 0.7s ease-out forwards;
-  animation-delay: 0.65s;
-}
-.loading-micro {
-  margin: 14px 0 0;
-  font-size: clamp(11px, 1.2vw, 13px);
-  font-weight: 400;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: rgba(168, 124, 255, 0.8);
-  opacity: 0;
-  animation: microFade 0.5s ease-out forwards;
-}
-@keyframes charReveal {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes subFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 0.75; transform: translateY(0); }
-}
-@keyframes microFade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* =========================================================
-   Progress ring around the existing pill
-   ========================================================= */
-.loading-progress-wrap {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.progress-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(160px, 27vw, 270px);
-  height: clamp(160px, 27vw, 270px);
-  transform: translate(-50%, -50%) rotate(-90deg);
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-.progress-ring-fade {
-  opacity: 0;
-}
-.progress-ring-bg {
-  fill: none;
-  stroke: rgba(168, 124, 255, 0.14);
-  stroke-width: 1.4;
-}
-.progress-ring-fg {
-  fill: none;
-  stroke: #a87cff;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(168, 124, 255, 0.65));
-  transition: stroke-dashoffset 0.25s ease-out;
-}
-
-.loading-button {
-  padding: 22px 54px;
-  border-radius: 100px;
-  background-color: #000;
-  overflow: hidden;
-  font-size: 18px;
-  font-weight: 500;
-  position: relative;
-  z-index: 9;
-}
-
 /* background canvas sits beneath everything */
 .loading-bg-canvas {
   position: absolute;
@@ -303,39 +27,30 @@
   z-index: 1;
 }
 
-/* Ambient glow orbs — depth / parallax layers behind the character */
+/* Ambient glow orbs */
 .loading-glow-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(80px);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 .orb-a {
-  width: 320px;
-  height: 320px;
-  background: rgba(168, 124, 255, 0.35);
-  top: 18%;
-  left: 20%;
-  animation: orbDrift 12s ease-in-out infinite;
+  width: 380px;
+  height: 380px;
+  background: rgba(168, 124, 255, 0.3);
+  top: 20%;
+  left: 14%;
+  animation: orbDrift 14s ease-in-out infinite;
 }
 .orb-b {
-  width: 260px;
-  height: 260px;
-  background: rgba(120, 90, 220, 0.3);
-  bottom: 14%;
-  right: 18%;
-  animation: orbDrift 15s ease-in-out infinite reverse;
-}
-.orb-c {
-  width: 200px;
-  height: 200px;
-  background: rgba(200, 180, 255, 0.22);
-  top: 55%;
-  left: 65%;
-  animation: orbDrift 9s ease-in-out infinite;
-  animation-delay: -3s;
+  width: 300px;
+  height: 300px;
+  background: rgba(120, 90, 220, 0.26);
+  bottom: 16%;
+  right: 16%;
+  animation: orbDrift 17s ease-in-out infinite reverse;
 }
 @keyframes orbDrift {
   0% { transform: translate(0, 0) scale(1); }
@@ -344,32 +59,270 @@
 }
 
 /* =========================================================
-   Marquee — metallic black-to-white sweep across the text
+   Background photo — soft, faded, left side
+   ========================================================= */
+.loading-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 52vw;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 92%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 92%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 62%, transparent 96%);
+  mask-composite: intersect;
+  animation: photoIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.loading-photo img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 40% bottom;
+  filter: grayscale(0.55) contrast(0.95) brightness(0.8) saturate(0.8);
+  transform-origin: 45% 100%;
+  animation: photoDrift 20s ease-in-out infinite alternate;
+  user-select: none;
+}
+.loading-photo-aura {
+  position: absolute;
+  z-index: 0;
+  left: 10%;
+  right: 14%;
+  top: 14%;
+  bottom: 10%;
+  background: radial-gradient(ellipse at 50% 40%, rgba(168, 124, 255, 0.3) 0%, rgba(90, 64, 190, 0.12) 45%, transparent 70%);
+  filter: blur(40px);
+}
+.loading-photo-done {
+  opacity: 0.55;
+}
+.loading-photo-exit {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+@keyframes photoIn {
+  from { opacity: 0; transform: translateX(-24px); }
+}
+@keyframes photoDrift {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.04) translate(-1%, 0); }
+}
+
+/* =========================================================
+   Marquee — slow, faint, along the bottom
    ========================================================= */
 .loading-marquee {
+  position: absolute;
+  left: 0;
+  bottom: clamp(10px, 4vh, 40px);
+  width: 100%;
+  z-index: 2;
+  font-size: clamp(44px, 7vw, 110px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+.loading-marquee span {
+  padding: 0px 50px;
   position: relative;
-  z-index: 6;
-  transition: opacity 0.4s ease;
+}
+.loading-marquee span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background-color: var(--load-accent);
+  position: absolute;
+  top: 50%;
+  border-radius: 50px;
+  left: 0px;
+  transform: translate(-50%, -50%);
 }
 .marquee-text {
-  background: linear-gradient(
-    100deg,
-    #050505 0%,
-    #050505 38%,
-    #ffffff 50%,
-    #050505 62%,
-    #050505 100%
-  );
+  background: linear-gradient(100deg, #1a1426 0%, #1a1426 38%, #ffffff 50%, #1a1426 62%, #1a1426 100%);
   background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: marqueeShine 3.4s linear infinite;
+  animation: marqueeShine 4.5s linear infinite;
 }
 @keyframes marqueeShine {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* =========================================================
+   Right-side panel
+   ========================================================= */
+.loading-center {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media only screen and (min-width: 900px) {
+  .loading-center {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 42vw;
+    right: 0;
+  }
+}
+.loading-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(440px, 86vw);
+}
+.loading-panel > * {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+/* on exit, fade the text but keep the pill visible for its expand transition */
+.loading-center-exit .loading-panel > :not(.loading-progress-wrap) {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.loading-eyebrow {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+  margin: 0 0 18px;
+  font-size: clamp(11px, 0.95vw, 13px);
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--load-muted);
+  animation: subFadeIn 0.8s ease-out both;
+}
+.loading-eyebrow-line {
+  width: 34px;
+  height: 1px;
+  background: var(--load-accent);
+  box-shadow: 0 0 8px var(--load-accent-soft);
+}
+
+.loading-greeting {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--load-text);
+}
+.loading-greeting-char {
+  display: inline-block;
+  opacity: 0;
+  animation: charReveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.loading-subgreeting {
+  margin: 12px 0 0;
+  font-size: clamp(15px, 1.4vw, 19px);
+  font-weight: 300;
+  letter-spacing: 0.4px;
+  color: var(--load-muted);
+  animation: subFadeIn 0.8s ease-out 0.7s both;
+}
+
+/* Progress line */
+.loading-track-wrap {
+  width: 100%;
+  margin: clamp(30px, 5vh, 46px) 0 clamp(26px, 4vh, 40px);
+  animation: subFadeIn 0.8s ease-out 0.9s both;
+}
+.loading-track-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.loading-micro {
+  font-size: clamp(11px, 0.95vw, 13px);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(168, 124, 255, 0.85);
+  animation: microFade 0.5s ease-out both;
+}
+.loading-track-count {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 300;
+  color: var(--load-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+.loading-track-count::after {
+  content: "%";
+  font-size: 0.5em;
+  margin-left: 2px;
+  color: var(--load-muted);
+  vertical-align: top;
+}
+.loading-track {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: rgba(168, 124, 255, 0.16);
+  overflow: hidden;
+}
+.loading-track-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(168, 124, 255, 0.4), var(--load-accent) 70%, #e6dcff);
+  box-shadow: 0 0 12px var(--load-accent-soft);
+  transition: transform 0.3s ease-out;
+}
+.loading-track-done .loading-track-fill {
+  background: linear-gradient(90deg, var(--load-accent), #e6dcff);
+}
+
+@keyframes charReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes subFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes microFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Pill button + click-to-enter expand (original mechanism)
+   ========================================================= */
+.loading-progress-wrap {
+  position: relative;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.loading-button {
+  padding: 22px 56px;
+  border-radius: 100px;
+  background-color: #000;
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 500;
+  position: relative;
+  z-index: 9;
+}
+
 .loading-button::before {
   content: "";
   background-color: #ffffff;
@@ -393,7 +346,7 @@
 }
 
 .loading-wrap {
-  --Lsize: 165px;
+  --Lsize: 180px;
   padding: 6px;
   position: relative;
   min-width: 0px;
@@ -403,7 +356,8 @@
   overflow: hidden;
   transition: 0.8s ease-in-out;
   transition-delay: 0.2s;
-  box-shadow: 0px 15px 15px 0px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(168, 124, 255, 0.28), 0 0 30px rgba(168, 124, 255, 0.12);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -422,15 +376,15 @@
 }
 .loading-hover {
   background-color: #a87cff;
-  width: 250px;
-  height: 120px;
+  width: 220px;
+  height: 100px;
   position: absolute;
   top: var(--mouse-y);
   left: var(--mouse-x);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   filter: blur(30px);
-  opacity: 1;
+  opacity: 0;
   transition: opacity 500ms;
 }
 
@@ -474,21 +428,22 @@
 }
 
 .loading-content span {
-  font-weight: 300;
+  font-weight: 400;
   position: absolute;
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  opacity: 0.7;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
 }
 .loading-box {
   position: absolute;
   right: 0px;
   top: 50%;
   transform: translate(100%, -50%);
-  width: 15px;
-  height: 25px;
-  background-color: white;
+  width: 12px;
+  height: 22px;
+  background-color: var(--load-accent);
   animation: blink 1s linear infinite;
 }
 .loading-icon {
@@ -522,7 +477,7 @@
   /* height: 45px; */
   top: 50%;
   transition: 1s;
-  left: 50px;
+  left: 54px;
   z-index: 9;
   transform: translateY(-50%);
 }
@@ -546,7 +501,7 @@
 }
 .loader-title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.2px;
   font-family: "Geist", "SFMono-Regular", Menlo, Monaco, "Roboto Mono", monospace;
   color: #e6f7ff;
@@ -582,7 +537,7 @@
   height: 100px;
   overflow: hidden;
   position: relative;
-  transform: scale(0.4);
+  transform: scale(0.6);
   transform-origin: top right;
 }
 .loader-out .loaderGame-container {
@@ -610,7 +565,8 @@
   position: relative;
   width: 10px;
   height: 60px;
-  background-color: #000;
+  background-color: #a87cff;
+  opacity: 0.35;
   display: block;
 }
 .loaderGame-line:nth-child(2n) {
@@ -626,34 +582,10 @@
   height: 15px;
   border-radius: 50%;
   background-color: #a87cff;
+  box-shadow: 0 0 12px rgba(168, 124, 255, 0.9);
   animation: ball25 7s infinite;
   transform: translateY(10px);
   animation-timing-function: cubic-bezier(0.3, 1.18, 0.63, 1.28);
-}
-.loading-marquee {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  transform: translateY(-50%);
-  font-size: 60px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-.loading-marquee span {
-  padding: 0px 50px;
-  position: relative;
-}
-.loading-marquee span::before {
-  content: "";
-  width: 20px;
-  height: 20px;
-  background-color: var(--backgroundColor);
-  position: absolute;
-  top: 50%;
-  border-radius: 50px;
-  left: 0px;
-  transform: translate(-50%, -50%);
 }
 @keyframes ball25 {
   0% {
@@ -682,12 +614,11 @@
   }
 }
 
+
 /* =========================================================
-   Reduced motion: keep essential state changes, drop decorative motion
+   Reduced motion
    ========================================================= */
-.loading-reduced-motion .character-3d-spin,
-.loading-reduced-motion .gem-ring,
-.loading-reduced-motion .gem-core,
+.loading-reduced-motion .loading-photo img,
 .loading-reduced-motion .loading-glow-orb,
 .loading-reduced-motion .marquee-text,
 .loading-reduced-motion .loaderGame-in,
@@ -695,9 +626,7 @@
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .character-3d-spin,
-  .gem-ring,
-  .gem-core,
+  .loading-photo img,
   .loading-glow-orb,
   .marquee-text {
     animation: none !important;
@@ -709,18 +638,14 @@
     --Lsize: 230px;
   }
   .loading-button {
-    padding: 34px 78px;
-    font-size: 25px;
+    padding: 28px 70px;
+    font-size: 24px;
   }
   .loading-container {
-    left: 70px;
+    left: 66px;
   }
-  .loading-marquee {
-    font-size: 100px;
-  }
-  .character-3d-stage {
-    width: clamp(190px, 20vw, 260px);
-    height: clamp(190px, 20vw, 260px);
+  .loading-panel {
+    width: 500px;
   }
 }
 @media only screen and (min-width: 500px) {
@@ -728,7 +653,7 @@
     padding: 20px 0px;
   }
   .loader-title {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 @media only screen and (min-width: 1200px) {
@@ -736,43 +661,48 @@
     padding: 35px 0px;
   }
   .loader-title {
-    font-size: 18px;
+    font-size: 22px;
+  }
+}
+
+/* Below 900px: photo fades in from the top, panel sits in the lower half */
+@media only screen and (max-width: 899px) {
+  .loading-photo {
+    width: 100vw;
+    height: 62%;
+    bottom: auto;
+    opacity: 0.32;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+  }
+  .loading-photo-done {
+    opacity: 0.42;
+  }
+  .loading-photo img {
+    object-position: center top;
+  }
+  .loading-center {
+    align-self: flex-end;
+    padding-bottom: 13vh;
+  }
+  .loading-marquee {
+    font-size: 40px;
+    bottom: 3vh;
   }
 }
 
 @media only screen and (max-width: 480px) {
-  .loading-center {
-    row-gap: 12px;
-  }
   .loading-greeting {
-    font-size: 20px;
+    font-size: 34px;
   }
-  .loading-subgreeting {
-    font-size: 12px;
+  .loading-button {
+    padding: 20px 48px;
+    font-size: 17px;
   }
-  .character-3d-spin {
-    width: 76px;
-    height: 80px;
+  .loading-wrap {
+    --Lsize: 160px;
   }
-  .gem-facet {
-    width: 76px;
-    height: 80px;
-    margin: -40px 0 0 -38px;
-  }
-  .gem-cap-top {
-    width: 76px;
-    height: 76px;
-    margin: -38px 0 0 -38px;
-    transform: rotateX(90deg) translateZ(40px);
-  }
-  .ring-outer {
-    width: 126px;
-    height: 126px;
-    margin: -63px 0 0 -63px;
-  }
-  .ring-inner {
-    width: 98px;
-    height: 98px;
-    margin: -49px 0 0 -49px;
+  .loading-container {
+    left: 46px;
   }
 }
