@@ -1,5 +1,4 @@
 import { ReactNode, useRef, MouseEvent } from "react";
-import "./styles/ServiceCard.css";
 
 export interface Service {
   title: string;
