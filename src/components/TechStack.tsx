@@ -324,18 +324,24 @@ const competencies = Array.from(
   new Set(domains.flatMap((d) => d.skills.filter((k) => k.kind === "method").map((k) => k.name)))
 );
 
-const kindLabel: Record<Kind, string> = {
-  framework: "Framework",
-  library: "Library",
-  tool: "Tool",
-  platform: "Platform",
-  database: "Database",
-  model: "Model",
-  algorithm: "Algorithm",
-  method: "Methodology",
-  metric: "Metric",
-  standard: "Protocol / standard",
-  language: "Language",
+const kindPlural: Record<Kind, string> = {
+  framework: "Frameworks",
+  library: "Libraries",
+  tool: "Tools",
+  platform: "Platforms",
+  database: "Databases",
+  model: "Models",
+  algorithm: "Algorithms",
+  method: "Methodologies",
+  metric: "Metrics",
+  standard: "Protocols & standards",
+  language: "Languages",
+};
+
+const groupByKind = (skills: Skill[]) => {
+  const map = new Map<Kind, Skill[]>();
+  skills.forEach((k) => map.set(k.kind, [...(map.get(k.kind) ?? []), k]));
+  return Array.from(map.entries());
 };
 
 /* ---------- Icons (inline, no extra deps) ---------- */
@@ -359,135 +365,79 @@ const Icon = ({ name }: { name: keyof typeof icons }) => (
 );
 
 const txStyles = `
-/* Tune these to your site's existing variables if you have them */
 .tech-expertise {
-  --tx-bg: rgba(255, 255, 255, 0.025);
   --tx-line: rgba(255, 255, 255, 0.08);
-  --tx-line-hot: rgba(167, 139, 250, 0.55);
-  --tx-text: #eae5ec;
-  --tx-muted: #9d95b3;
+  --tx-line-hot: var(--accentColor, #c2a4ff);
+  --tx-text: #ffffff;
+  --tx-muted: rgba(255, 255, 255, 0.45);
   --tx-accent: var(--accentColor, #c2a4ff);
-
-  position: relative;
   width: min(1200px, 92vw);
   margin: 0 auto;
   padding: 40px 0 120px;
   color: var(--tx-text);
 }
-
 .tech-expertise h2 {
   font-size: clamp(28px, 4vw, 48px);
   font-weight: 500;
   text-align: center;
-  margin: 0 0 18px;
+  margin: 0 0 56px;
 }
-
-.tx-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0 auto 40px;
-  font-size: 12px;
-  color: var(--tx-muted);
-}
-.tx-legend li { display: inline-flex; align-items: center; gap: 6px; }
-
 .tx-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 20px;
-}
-
-.tx-card {
-  background: var(--tx-bg);
-  border: 1px solid var(--tx-line);
-  border-radius: 18px;
-  padding: 22px;
-  backdrop-filter: blur(6px);
-  transition: border-color 0.3s, transform 0.3s, background 0.3s;
-}
-.tx-card:hover {
-  border-color: var(--tx-line-hot);
-  background: rgba(167, 139, 250, 0.04);
-  transform: translateY(-3px);
-}
-
-.tx-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.tx-card-head h3 { font-size: 17px; font-weight: 500; margin: 0; }
-
-.tx-icon {
-  flex: none;
-  width: 34px;
-  height: 34px;
-  padding: 7px;
-  border-radius: 10px;
-  border: 1px solid var(--tx-line);
-  fill: none;
-  stroke: var(--tx-accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.tx-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-
-.tx-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  font-size: 13px;
-  line-height: 1;
-  border: 1px solid var(--tx-line);
-  border-radius: 999px;
-  color: var(--tx-text);
-  transition: border-color 0.2s, background 0.2s;
-}
-.tx-chip:hover { border-color: var(--tx-line-hot); background: rgba(167, 139, 250, 0.08); }
-.tx-chip img { width: 14px; height: 14px; }
-
-/* Type markers (dot colour distinguishes framework / tool / metric …) */
-.tx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); flex: none; }
-[data-kind] { --k: #9d95b3; }
-[data-kind="framework"] { --k: #a78bfa; }
-[data-kind="library"]   { --k: #818cf8; }
-[data-kind="tool"]      { --k: #38bdf8; }
-[data-kind="platform"]  { --k: #22d3ee; }
-[data-kind="database"]  { --k: #34d399; }
-[data-kind="model"]     { --k: #f472b6; }
-[data-kind="algorithm"] { --k: #fb923c; }
-[data-kind="method"]    { --k: #facc15; }
-[data-kind="metric"]    { --k: #f87171; }
-[data-kind="standard"]  { --k: #94a3b8; }
-[data-kind="language"]  { --k: #e879f9; }
-.tx-chip[data-kind] { border-left: 2px solid var(--k); }
-
-.tx-core {
-  margin-top: 48px;
-  padding-top: 28px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   border-top: 1px solid var(--tx-line);
+  border-left: 1px solid var(--tx-line);
 }
-.tx-core h3 { font-size: 18px; font-weight: 500; margin: 0 0 14px; }
+.tx-card {
+  position: relative;
+  padding: 28px 26px 30px;
+  border-right: 1px solid var(--tx-line);
+  border-bottom: 1px solid var(--tx-line);
+  transition: background 0.35s;
+}
+.tx-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  height: 1px; width: 0;
+  background: var(--tx-accent);
+  transition: width 0.5s ease;
+}
+.tx-card:hover { background: rgba(255, 255, 255, 0.02); }
+.tx-card:hover::before { width: 100%; }
+.tx-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.tx-card-head h3 { font-size: 18px; font-weight: 500; margin: 0; letter-spacing: 0.2px; }
+.tx-icon {
+  flex: none; width: 22px; height: 22px;
+  fill: none; stroke: var(--tx-accent); stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tx-group + .tx-group { margin-top: 14px; }
+.tx-group-label { display: block; font-size: 12px; color: var(--tx-muted); margin-bottom: 8px; }
+.tx-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tx-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 11px; font-size: 13px; line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--tx-line);
+  border-radius: 6px;
+  transition: border-color 0.25s, color 0.25s;
+}
+.tx-chip:hover { border-color: var(--tx-line-hot); color: #fff; }
+.tx-chip img { width: 14px; height: 14px; opacity: 0.8; }
+.tx-core { margin-top: 64px; text-align: center; }
+.tx-core h3 { font-size: 20px; font-weight: 500; margin: 0 0 18px; }
+.tx-core .tx-chips { justify-content: center; }
 .tx-chip--core { color: var(--tx-muted); }
-
-.tx-sr {
-  position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
-
 @media (max-width: 600px) {
   .tech-expertise { padding-bottom: 80px; }
-  .tx-grid { grid-template-columns: 1fr; gap: 14px; }
-  .tx-card { padding: 18px; }
+  .tx-grid { grid-template-columns: 1fr; }
+  .tx-card { padding: 22px 18px; }
   .tx-chip { font-size: 12px; padding: 5px 9px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .tx-card, .tx-chip { transition: none; }
-  .tx-card:hover { transform: none; }
+  .tx-card, .tx-card::before, .tx-chip { transition: none; }
 }
 `;
 
@@ -518,13 +468,6 @@ function TechExpertise() {
       <style>{txStyles}</style>
       <h2 id="tx-title">Technical Expertise &amp; Frameworks</h2>
 
-      <ul className="tx-legend" aria-label="Badge types">
-        {(Object.keys(kindLabel) as Kind[]).map((k) => (
-          <li key={k} data-kind={k}>
-            <span className="tx-dot" /> {kindLabel[k]}
-          </li>
-        ))}
-      </ul>
 
       <div className="tx-grid">
         {domains.map((d) => (
@@ -533,26 +476,28 @@ function TechExpertise() {
               <Icon name={d.icon} />
               <h3>{d.title}</h3>
             </header>
-            <ul className="tx-chips">
-              {d.skills.map((k) => (
-                <li key={k.name} className="tx-chip" data-kind={k.kind} title={kindLabel[k.kind]}>
-                  {k.logo ? (
-                    <img
-                      src={`https://cdn.simpleicons.org/${k.logo}/c9c2e0`}
-                      alt=""
-                      loading="lazy"
-                      width={14}
-                      height={14}
-                      onError={(e) => (e.currentTarget.style.display = "none")}
-                    />
-                  ) : (
-                    <span className="tx-dot" />
-                  )}
-                  {k.name}
-                  <span className="tx-sr"> ({kindLabel[k.kind]})</span>
-                </li>
-              ))}
-            </ul>
+            {groupByKind(d.skills).map(([kind, items]) => (
+              <div className="tx-group" key={kind}>
+                <span className="tx-group-label">{kindPlural[kind]}</span>
+                <ul className="tx-chips">
+                  {items.map((k) => (
+                    <li key={k.name} className="tx-chip">
+                      {k.logo && (
+                        <img
+                          src={`https://cdn.simpleicons.org/${k.logo}/ffffff`}
+                          alt=""
+                          loading="lazy"
+                          width={14}
+                          height={14}
+                          onError={(e) => (e.currentTarget.style.display = "none")}
+                        />
+                      )}
+                      {k.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </article>
         ))}
       </div>
