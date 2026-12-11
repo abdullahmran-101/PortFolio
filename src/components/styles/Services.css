@@ -112,7 +112,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
-  align-items: start; /* cards keep their own height, no stretched empty space */
+  align-items: stretch; /* every card in a row has the same height */
 }
 
 /* ---------- Responsive ---------- */
@@ -130,28 +130,21 @@
 
 
 /* =========================================================
-   Service card: white theme
-   To switch to a black card, change the four --card-* colors:
-   --card-bg:#0d0b16; --card-ink:#fff; --card-muted:#b4b4bd; --card-line:rgba(255,255,255,.18)
+   Service card: black + purple background, white/black text
    ========================================================= */
 
 .service-item {
+  display: flex;
   perspective: 900px;
-  height: auto;
-  min-height: 0;
   transition: filter 0.35s ease;
 }
 
 .service-item:hover {
-  filter: drop-shadow(0 12px 28px rgba(255, 255, 255, 0.16));
+  filter: drop-shadow(0 14px 34px rgba(127, 64, 255, 0.45));
 }
 
+/* outer shell = solid gradient border that follows the cursor */
 .service-card {
-  --card-bg: #ffffff;
-  --card-ink: #0d0b16;
-  --card-muted: #52525b;
-  --card-line: rgba(13, 11, 22, 0.16);
-
   --mx: 50%;
   --my: 50%;
   --rx: 0deg;
@@ -160,12 +153,14 @@
   --b: 10px; /* small cuts: top-right + bottom-left */
 
   position: relative;
-  padding: 1px;
-  height: auto;
+  display: flex;
+  flex: 1;
+  padding: 1.5px;
   background: radial-gradient(
-    260px circle at var(--mx) var(--my),
-    #ffffff,
-    rgba(255, 255, 255, 0.35) 70%
+    280px circle at var(--mx) var(--my),
+    #e9d5ff,
+    #7f40ff 45%,
+    #2a1457 100%
   );
   clip-path: polygon(
     0 var(--a),
@@ -182,22 +177,24 @@
   will-change: transform;
 }
 
+/* inner surface: black → deep purple, with a purple cursor spotlight */
 .service-card-inner {
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
-  padding: 20px 22px 24px;
-  color: var(--card-ink);
+  gap: 12px;
+  padding: 24px 24px 30px;
+  overflow: hidden;
   background:
     radial-gradient(
-      240px circle at var(--mx) var(--my),
-      rgba(13, 11, 22, 0.06),
+      260px circle at var(--mx) var(--my),
+      rgba(170, 66, 255, 0.28),
       transparent 70%
     ),
-    var(--card-bg);
+    linear-gradient(150deg, #07060c 0%, #110a22 50%, #2b1060 100%);
   clip-path: polygon(
     0 calc(var(--a) - 1px),
     calc(var(--a) - 1px) 0,
@@ -210,19 +207,21 @@
   );
 }
 
-/* counter pill */
+/* counter pill: white with black text */
 .service-card-index {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 12px;
+  padding: 3px 12px;
   font-size: var(--fs-meta, 0.8rem);
+  font-weight: 600;
   letter-spacing: 1px;
   font-variant-numeric: tabular-nums;
-  color: var(--card-ink);
+  color: #0a0a0f;
+  background: #ffffff;
   border-radius: 999px;
-  border: 1px solid var(--card-line);
-  background: rgba(13, 11, 22, 0.04);
 }
 
 .service-card-index-total {
@@ -243,91 +242,77 @@
   100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
 }
 
-/* hexagon icon */
+/* hexagon icon: solid white with black glyph → purple + white on hover */
 .service-card-icon {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 62px;
+  width: 58px;
+  height: 64px;
   margin-top: 4px;
-  color: var(--card-ink);
-  background: linear-gradient(160deg, var(--card-ink), rgba(13, 11, 22, 0.35));
+  color: #0a0a0f;
+  background: #ffffff;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: transform 0.4s ease, color 0.35s ease;
-}
-
-.service-card-icon::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  background: var(--card-bg);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transition: background 0.35s ease;
+  transition: transform 0.4s ease, background 0.35s ease, color 0.35s ease;
 }
 
 .service-card-icon svg {
-  position: relative;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   transition: transform 0.4s ease;
 }
 
 .service-card:hover .service-card-icon {
   transform: translateY(-4px) rotate(60deg) scale(1.06);
-  color: var(--card-bg);
+  color: #ffffff;
+  background: linear-gradient(160deg, #aa42ff, #5b21b6);
 }
 
 .service-card:hover .service-card-icon svg {
   transform: rotate(-60deg);
 }
 
-.service-card:hover .service-card-icon::before {
-  background: var(--card-ink);
-}
-
 /* text */
 .service-card-title {
-  margin: 4px 0 0;
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
   font-size: var(--fs-card-title, 1.25rem);
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.2px;
-  color: var(--card-ink);
+  color: #ffffff;
 }
 
 .service-card-desc {
-  margin: 0;
+  position: relative;
+  z-index: 1;
+  margin: 0 0 auto; /* pushes the watermark area to the bottom, keeps text at the top */
   max-width: 34ch;
   font-size: var(--fs-body, 0.95rem);
-  line-height: 1.5;
+  line-height: 1.55;
   font-weight: 400;
-  color: var(--card-muted);
+  color: #cfcfdb;
 }
 
-/* tags */
-.service-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 4px;
+/* big outlined number fills the bottom, adds depth */
+.service-card-watermark {
+  margin-top: 6px;
+  font-size: 84px;
+  line-height: 0.8;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(196, 160, 255, 0.28);
+  user-select: none;
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.35s ease, transform 0.35s ease;
 }
 
-.service-card-tag {
-  padding: 3px 10px;
-  font-size: var(--fs-meta, 0.8rem);
-  color: var(--card-ink);
-  border-radius: 999px;
-  border: 1px solid var(--card-line);
-  background: rgba(13, 11, 22, 0.04);
-  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
-}
-
-.service-card-tag:hover {
-  transform: translateY(-2px);
-  background: var(--card-ink);
-  color: var(--card-bg);
+.service-card:hover .service-card-watermark {
+  -webkit-text-stroke-color: rgba(233, 213, 255, 0.7);
+  transform: translateY(-4px);
 }
 
 /* bottom accent line */
@@ -335,15 +320,15 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   width: 0;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, var(--card-ink), transparent);
+  background: linear-gradient(90deg, transparent, #ffffff, #aa42ff, transparent);
   transition: width 0.45s ease;
 }
 
 .service-card:hover .service-card-line {
-  width: 70%;
+  width: 75%;
 }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {
@@ -353,5 +338,6 @@
 
 @media (max-width: 600px) {
   .service-card { --a: 22px; --b: 8px; }
-  .service-card-inner { padding: 18px 16px 22px; }
+  .service-card-inner { padding: 20px 18px 26px; }
+  .service-card-watermark { font-size: 64px; }
 }
