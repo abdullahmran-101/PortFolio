@@ -1,0 +1,130 @@
+/* Tune these to your site's existing variables if you have them */
+.tech-expertise {
+  --tx-bg: rgba(255, 255, 255, 0.025);
+  --tx-line: rgba(255, 255, 255, 0.08);
+  --tx-line-hot: rgba(167, 139, 250, 0.55);
+  --tx-text: #eae5ec;
+  --tx-muted: #9d95b3;
+  --tx-accent: #a78bfa;
+
+  position: relative;
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  padding: 40px 0 120px;
+  color: var(--tx-text);
+}
+
+.tech-expertise h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+.tx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 40px;
+  font-size: 12px;
+  color: var(--tx-muted);
+}
+.tx-legend li { display: inline-flex; align-items: center; gap: 6px; }
+
+.tx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.tx-card {
+  background: var(--tx-bg);
+  border: 1px solid var(--tx-line);
+  border-radius: 18px;
+  padding: 22px;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
+}
+.tx-card:hover {
+  border-color: var(--tx-line-hot);
+  background: rgba(167, 139, 250, 0.04);
+  transform: translateY(-3px);
+}
+
+.tx-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.tx-card-head h3 { font-size: 17px; font-weight: 500; margin: 0; }
+
+.tx-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid var(--tx-line);
+  fill: none;
+  stroke: var(--tx-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tx-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+
+.tx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid var(--tx-line);
+  border-radius: 999px;
+  color: var(--tx-text);
+  transition: border-color 0.2s, background 0.2s;
+}
+.tx-chip:hover { border-color: var(--tx-line-hot); background: rgba(167, 139, 250, 0.08); }
+.tx-chip img { width: 14px; height: 14px; }
+
+/* Type markers (dot colour distinguishes framework / tool / metric …) */
+.tx-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--k); flex: none; }
+[data-kind] { --k: #9d95b3; }
+[data-kind="framework"] { --k: #a78bfa; }
+[data-kind="library"]   { --k: #818cf8; }
+[data-kind="tool"]      { --k: #38bdf8; }
+[data-kind="platform"]  { --k: #22d3ee; }
+[data-kind="database"]  { --k: #34d399; }
+[data-kind="model"]     { --k: #f472b6; }
+[data-kind="algorithm"] { --k: #fb923c; }
+[data-kind="method"]    { --k: #facc15; }
+[data-kind="metric"]    { --k: #f87171; }
+[data-kind="standard"]  { --k: #94a3b8; }
+[data-kind="language"]  { --k: #e879f9; }
+.tx-chip[data-kind] { border-left: 2px solid var(--k); }
+
+.tx-core {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--tx-line);
+}
+.tx-core h3 { font-size: 18px; font-weight: 500; margin: 0 0 14px; }
+.tx-chip--core { color: var(--tx-muted); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .tech-expertise { padding-bottom: 80px; }
+  .tx-grid { grid-template-columns: 1fr; gap: 14px; }
+  .tx-card { padding: 18px; }
+  .tx-chip { font-size: 12px; padding: 5px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-card, .tx-chip { transition: none; }
+  .tx-card:hover { transform: none; }
+}
