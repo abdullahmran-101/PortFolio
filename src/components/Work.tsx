@@ -15,16 +15,16 @@ interface Project {
 
 const projects: Project[] = [
   {
-    name: "HealMatrix AI",
-    category: "Multimodal Mental Health Assistant",
-    tools: "Python, PyTorch, LLaMA 3.3 70B, FAISS, LangGraph, Twilio, RAG, AI Agents, Django",
-    image: ["/images/projects/h2.webp"]
+    name: "CareerOS AI",
+    category: "AI-Powered Career Intelligence & Job Matching Platform",
+    tools: "Python, Django, React, PostgreSQL, Redis, LangGraph, RAG, AI Agents, Docker, Kubernetes",
+    image: ["/images/projects/s3.webp", "/images/projects/b3.webp"]
   },
   {
   name: "Footfall Counter",
   category: "Real-Time People Counting & Tracking",
   tools: "Python, YOLO, ByteTrack, RT-DETR, OpenCV, Computer Vision",
-  image: ["/images/projects/footfall.webp"]
+  image: ["/images/projects/b1.webp", "/images/projects/c1.webp", "/images/projects/footfall.webp"]
 },
   {
     name: "AgentFlow AI",
@@ -49,6 +49,12 @@ const projects: Project[] = [
     category: "Multimodal Clinical Decision Support",
     tools: "Groq API, Multimodal Fusion, OpenAI Whisper, ElevenLabs, Flask, OpenCV, PyAudio",
     image: ["/images/projects/v1.webp", "/images/projects/v2.webp"]
+  },
+    {
+    name: "HealMatrix AI",
+    category: "Multimodal Mental Health Assistant",
+    tools: "Python, PyTorch, LLaMA 3.3 70B, FAISS, LangGraph, Twilio, RAG, AI Agents, Django",
+    image: ["/images/projects/h2.webp"]
   },
   {
     name: "WhatsAgent AI",
