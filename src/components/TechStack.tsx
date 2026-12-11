@@ -11,6 +11,7 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import TechExpertise from "./TechExpertise";
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
@@ -227,6 +228,7 @@ const TechStack = () => {
   }, []);
 
   return (
+    <>
     <div className="techstack">
       <h2> My Techstack</h2>
 
@@ -268,6 +270,10 @@ const TechStack = () => {
         </EffectComposer>
       </Canvas>
     </div>
+
+    {/* New section, rendered below the untouched carousel */}
+    <TechExpertise />
+    </>
   );
 };
 
