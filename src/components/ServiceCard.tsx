@@ -3,7 +3,7 @@ import { ReactNode, useRef, MouseEvent } from "react";
 export interface Service {
   title: string;
   description: string;
-  tags?: string[];
+  tags?: string[]; // still accepted from data, intentionally not shown
   icon: ReactNode;
 }
 
@@ -15,7 +15,6 @@ interface ServiceCardProps extends Service {
 const ServiceCard = ({
   title,
   description,
-  tags,
   icon,
   index,
   total,
@@ -69,15 +68,9 @@ const ServiceCard = ({
           <h3 className="service-card-title">{title}</h3>
           <p className="service-card-desc">{description}</p>
 
-          {tags && tags.length > 0 && (
-            <div className="service-card-tags">
-              {tags.map((tag) => (
-                <span className="service-card-tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
+          <span className="service-card-watermark" aria-hidden="true">
+            {String(index).padStart(2, "0")}
+          </span>
 
           <span className="service-card-line" aria-hidden="true" />
         </div>
