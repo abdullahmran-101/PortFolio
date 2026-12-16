@@ -14,12 +14,12 @@ interface Project {
 }
 
 const projects: Project[] = [
-  {
-    name: "CareerOS AI",
-    category: "AI-Powered Career Intelligence & Job Matching Platform",
-    tools: "Python, Django, React, PostgreSQL, Redis, LangGraph, RAG, AI Agents, Docker, Kubernetes",
-    image: ["/images/projects/s3.webp"]
-  },
+    {
+  name: "TalentFlow",
+  category: "HR Recruitment & Applicant Management Platform",
+  tools: "React, TypeScript, Python, Django, PostgreSQL, REST APIs",
+  image: ["/images/projects/tr1.webp", "/images/projects/tr2.webp"]
+},
   {
   name: "Footfall Counter",
   category: "Real-Time People Counting & Tracking",
@@ -61,6 +61,12 @@ const projects: Project[] = [
     category: "Autonomous WhatsApp Support Agent",
     tools: "n8n, WhatsApp API, Twilio API, Groq, Airtable, Automation",
     image: ["/images/projects/ws1.webp", "/images/projects/ws2.webp"]
+  },
+  {
+    name: "CareerOS AI",
+    category: "AI-Powered Career Intelligence & Job Matching Platform",
+    tools: "Python, Django, React, PostgreSQL, Redis, LangGraph, RAG, AI Agents, Docker, Kubernetes",
+    image: ["/images/projects/s3.webp"]
   },
 ];
 
